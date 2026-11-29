@@ -1,5 +1,7 @@
 # Vectors: Local Semantic Search
 
+**Linux setup:** This lesson uses Bash and Linux virtual-environment commands. It has not been written for Windows or macOS.
+
 Run these commands from the project root: `~/coderepos/snakes`. The dependencies are already installed, so skip step 3 unless setting up the environment again.
 
 ## 1. Activate the project environment
@@ -56,10 +58,10 @@ Expected output: Five passing tests and a final `OK`.
 
 ```bash
 cd ~/coderepos/snakes
-.venv/bin/python -c 'from huggingface_hub import snapshot_download; snapshot_download(repo_id="sentence-transformers/all-MiniLM-L6-v2", local_dir="/home/christopher-govender/models/all-MiniLM-L6-v2")'
+.venv/bin/python -c 'from huggingface_hub import snapshot_download; snapshot_download(repo_id="sentence-transformers/all-MiniLM-L6-v2", local_dir="/home/[path]/models/all-MiniLM-L6-v2")'
 ```
 
-What it does: Downloads the model files from Hugging Face into `/home/christopher-govender/models/all-MiniLM-L6-v2`.
+What it does: Downloads the model files from Hugging Face into `/home/[path]/models/all-MiniLM-L6-v2`.
 
 Expected output: Download progress appears, and the model files are placed in that directory.
 
@@ -71,4 +73,4 @@ Expected output: Download progress appears, and the model files are placed in th
 
 What it does: Embeds your prompt and the example passages, then ranks passages by cosine similarity using the model in the chosen directory.
 
-Expected output: A prompt asking what you want to search for, followed by the closest passages and their scores. The script loads only from `/home/christopher-govender/models/all-MiniLM-L6-v2`; it will not download the model if that directory is missing or incomplete.
+Expected output: A prompt asking what you want to search for, followed by the closest passages and their scores. The script loads only from `/home/[path]/models/all-MiniLM-L6-v2`; it will not download the model if that directory is missing or incomplete.
