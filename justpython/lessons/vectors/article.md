@@ -2,7 +2,7 @@
 
 ## The question: How can a computer find relevant text?
 
-Suppose we enter this paraphrased prompt:
+Suppose someone searches for the following question:
 
 ```text
 How can information be stored and searched efficiently using numerical representations?
@@ -16,7 +16,7 @@ The example script contains this passage:
 Vector databases store embeddings and retrieve items whose vectors are similar to a search query.
 ```
 
-This passage does not repeat the prompt's wording. It expresses a closely related idea. The embedding model ranks it highest for the example prompt.
+This passage does not repeat the query's wording. It expresses a closely related idea. The embedding model ranks it highest for the example query.
 
 ## What is an embedding?
 
@@ -26,7 +26,7 @@ An embedding is a list of numbers that represents a piece of text as coordinates
 [0.21, -0.44, 0.08, 0.12, ...]
 ```
 
-The model used in this project produces a 384-number vector for each passage and prompt. The dimensions usually do not have simple human-readable meanings such as “database” or “Python.” Meaning emerges from patterns across the complete vector.
+The model used in this project produces a 384-number vector for each passage and query. The dimensions usually do not have simple human-readable meanings such as “database” or “Python.” Meaning emerges from patterns across the complete vector.
 
 An embedding is a learned representation of text for comparison. It does not prove that the model understands the text.
 
@@ -55,7 +55,7 @@ Treat the score in this article as an example output, not a stable expected valu
 
 Setup and download instructions are in [the vectors lesson](./vectors.md).
 
-## Turn the prompt and passages into vectors
+## Turn the query and passages into vectors
 
 The script encodes all passages once:
 
@@ -67,7 +67,7 @@ passage_vectors = model.encode(
 )
 ```
 
-It separately encodes the user's prompt:
+It separately encodes the user's query:
 
 ```python
 query_vector = model.encode(
@@ -77,7 +77,7 @@ query_vector = model.encode(
 )
 ```
 
-Both sets of text must be encoded with the same model. The prompt and passages are then represented in compatible 384-dimensional spaces.
+Both sets of text must be encoded with the same model. The query and passages are then represented in compatible 384-dimensional spaces.
 
 ## How cosine similarity compares vectors
 
@@ -132,13 +132,13 @@ ranked.sort(key=lambda result: result[0], reverse=True)
 return ranked[:top_k]
 ```
 
-For the prompt used here, one run produced:
+For the query used here, one run produced:
 
-```text
-1. (0.528) Vector databases store embeddings and retrieve items whose vectors are similar to a search query.
-2. (0.474) An embedding model converts text into a list of numbers that represents aspects of its meaning.
-3. (0.408) Semantic search finds passages by comparing vector embeddings instead of relying only on exact word matches.
-```
+| Rank | Score | Passage |
+| ---: | ---: | --- |
+| 1 | 0.528 | Vector databases store embeddings and retrieve items whose vectors are similar to a search query. |
+| 2 | 0.474 | An embedding model converts text into a list of numbers that represents aspects of its meaning. |
+| 3 | 0.408 | Semantic search finds passages by comparing vector embeddings instead of relying only on exact word matches. |
 
 This output came from one run using the local copy of [the model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) and the fixed passage list.
 
@@ -149,7 +149,7 @@ The unit tests in [`test_vectors.py`](../../tests/test_vectors.py) check the mec
 The script performs in-memory retrieval from the hard-coded `PASSAGES` list:
 
 1. Loads a local embedding model.
-2. Encodes the prompt and passages.
+2. Encodes the query and passages.
 3. Calculates cosine similarity.
 4. Sorts the passages by similarity.
 5. Prints the closest results.
@@ -163,7 +163,7 @@ It is not retrieval-augmented generation. RAG gives retrieved passages to a lang
 This project shows the flow from text to numerical representation to ranked candidates:
 
 ```text
-prompt -> embedding -> cosine scores -> ranked passages
+query -> embedding -> cosine scores -> ranked passages
 ```
 
 Its limitations include these considerations:
@@ -176,18 +176,20 @@ Its limitations include these considerations:
 
 Cosine similarity is simple, but embeddings determine whether it compares useful representations.
 
-## Try another prompt
+## Try another query
 
-In this run, changing the prompt to an abstract paraphrase without the phrase “vector database” still placed the vector-database passage first. That demonstrates a consistent result for this model, passage list, and prompt, but it is not proof that the model chose the passage for the right reasons.
-
-To test it further, change the prompt:
-
-```text
-How do models represent the meaning of words and sentences?
-```
+Try a query about a different topic.
 
 ```text
 How can Python avoid dependency conflicts between projects?
+```
+
+Before running it, look through `PASSAGES` in [the script](../../vectors.py). Which passage do you expect to rank first? Run the query and read the top result. Would you give that passage to someone trying to solve a dependency conflict? Which words in it support your judgment?
+
+Try the same exercise with these two queries.
+
+```text
+How do models represent the meaning of words and sentences?
 ```
 
 ```text
