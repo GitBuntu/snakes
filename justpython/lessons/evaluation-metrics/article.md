@@ -59,10 +59,10 @@ Read the matrix by matching each row and column:
 
 |  | Predicted class 0 | Predicted class 1 |
 | --- | ---: | ---: |
-| Actual class 0 | 138 | 18 |
-| Actual class 1 | 44 | 100 |
+| Actual class 0 | 138 true negatives (TN) | 18 false positives (FP) |
+| Actual class 1 | 44 false negatives (FN) | 100 true positives (TP) |
 
-The diagonal values are correct predictions: the tree correctly predicted class `0` 138 times and class `1` 100 times. The other two values are mistakes: it predicted class `1` for 18 examples that were actually class `0`, and predicted class `0` for 44 examples that were actually class `1`.
+A **true positive** is a class `1` example correctly predicted as class `1`. A **false positive** is a class `0` example incorrectly predicted as class `1`. A **true negative** is a class `0` example correctly predicted as class `0`. A **false negative** is a class `1` example incorrectly predicted as class `0`.
 
 The confusion matrix is a table of counts, not one summary score. It lets us see which classes the model mixed up.
 
@@ -100,6 +100,14 @@ F1 = 2 * precision * recall / (precision + recall)
 
 For this tree, F1 is 76.3%. It is not the ordinary average of precision and recall.
 
+### Connecting these metrics to LLM tasks
+
+These metrics also apply when an LLM system makes a binary decision, such as whether content should be flagged by a moderation system or whether a passage is relevant to a search query. First define which outcome counts as the positive class.
+
+For document retrieval, treat a relevant passage as positive and a passage returned by the system as a positive prediction. **Precision** asks: of the passages returned, what fraction are relevant? **Recall** asks: of all relevant passages, what fraction were returned? F1 summarizes the balance between those two goals.
+
+For moderation, if the positive class is content that violates a policy, a false positive is allowed content that gets flagged, while a false negative is violating content that is missed. For hallucination detection, if the positive class is a hallucinated claim, a false positive is a claim flagged as hallucinated when it is not, and a false negative is a hallucination the system fails to flag. The positive class and consequences of each mistake depend on the task; metrics do not decide by themselves which trade-off is acceptable.
+
 ## Accuracy: a familiar comparison
 
 Accuracy answers: **What fraction of all predictions were correct?** The tree got 238 of the 300 test examples right: 138 from class `0` and 100 from class `1`.
@@ -132,17 +140,6 @@ The example shows how the confusion matrix makes the tree's classification mista
 These are results for one tree, one generated dataset, and one train/test split. They do not prove that this tree will get the same scores on other data, or that one score is always the most important. Which score matters depends on the task.
 
 The unit test in [`test_model_evaluation_metrics_demo.py`](../../tests/test_model_evaluation_metrics_demo.py) checks that the metric function returns the expected confusion matrix and scores for a small, fixed set of actual and predicted labels. It checks the calculation, not a rule about all classifiers.
-
-## Picture the confusion matrix
-
-For this example, the rows are actual classes and the columns are predicted classes:
-
-| Actual class \ Predicted class | 0 | 1 |
-| --- | ---: | ---: |
-| 0 | 138 | 18 |
-| 1 | 44 | 100 |
-
-The diagonal entries, 138 and 100, are correct predictions. The other entries, 18 and 44, are mistakes.
 
 ## Try another setting
 

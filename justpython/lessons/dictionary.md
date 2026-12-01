@@ -10,6 +10,10 @@ Attention lets a model weigh how relevant different tokens are to one another wh
 
 Backpropagation calculates how each trainable parameter contributes to a model's loss. It works backward through the network using the chain rule to calculate gradients. An optimizer uses those gradients to update parameters.
 
+## Centroid
+
+A centroid is the mean position of the data points assigned to a cluster. In K-means, each point is assigned to its nearest centroid, and the centroids are recalculated as the cluster assignments change.
+
 ## Cosine similarity
 
 Cosine similarity compares the directions of two nonzero vectors by dividing their dot product by the product of their magnitudes. It is often used to rank embedding vectors by similarity; it is not a probability or a guarantee that two texts mean the same thing.
@@ -18,6 +22,10 @@ Cosine similarity compares the directions of two nonzero vectors by dividing the
 
 Cross-entropy measures how different a model's predicted probability distribution is from the target distribution. It penalizes predictions that assign low probability to the correct class. It is commonly used as a classification loss.
 
+## Davies–Bouldin score
+
+The Davies–Bouldin score evaluates how compact and separated clusters are by comparing within-cluster spread with the distance between clusters. Lower scores generally indicate better-separated, more compact clusters.
+
 ## Dot product
 
 The dot product multiplies corresponding components of two same-length vectors and adds the results. It produces a scalar and is used in operations such as measuring vector alignment and calculating attention scores.
@@ -25,6 +33,10 @@ The dot product multiplies corresponding components of two same-length vectors a
 ## Embeddings
 
 An embedding is a learned numerical representation of an item, such as a word or a sentence. A model maps items into vectors so that useful relationships can be compared or processed mathematically.
+
+## K-means
+
+K-means is a clustering algorithm that divides data into a chosen number, *k*, of groups. It repeatedly assigns each point to the nearest centroid and updates the centroids to reduce the within-cluster squared distances.
 
 ## Lexical meaning
 
@@ -61,6 +73,10 @@ A neural network is a machine-learning model made of layers of connected computa
 ## Semantic meaning
 
 Semantic meaning is the meaning of words or text as interpreted in context and through their relationships. In semantic search, embeddings provide a learned way to compare this meaning, but the similarity score is only an estimate.
+
+## Silhouette score
+
+The silhouette score measures how close each point is to its own cluster compared with other clusters. It ranges from -1 to 1; higher scores generally indicate clearer separation between clusters.
 
 ## Squared loss
 
