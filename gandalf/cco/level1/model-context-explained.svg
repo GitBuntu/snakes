@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title description">
+  <title id="title">What it means for text to be in the AI's input</title>
+  <desc id="description">The app sends hidden instructions and the user's message to the AI for a reply. It may also add chat history or retrieved documents. The AI combines this current input with what it learned during training. The lab result shows that the prompt text was available to the AI, but not where all of its coaching knowledge is stored.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#52627a"/>
+    </marker>
+    <marker id="optional-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#7b6aa8"/>
+    </marker>
+    <marker id="risk-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#d64c65"/>
+    </marker>
+    <style>
+      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #17243b; }
+      .label { font-size: 17px; font-weight: 700; letter-spacing: .04em; }
+      .body { font-size: 19px; }
+      .small { font-size: 16px; fill: #52627a; }
+      .card { fill: #fff; stroke: #c9d4e2; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="900" rx="24" fill="#f3f6fb"/>
+  <text x="50" y="58" font-size="31" font-weight="750">What does “in the AI’s input” mean?</text>
+  <text x="50" y="92" class="small">It means the app gave the AI this text to use when writing its reply.</text>
+
+  <text x="50" y="150" class="label">1 · THE APP SENDS</text>
+  <rect x="50" y="172" width="290" height="124" rx="17" class="card"/>
+  <rect x="50" y="172" width="9" height="124" rx="4" fill="#e1a63b"/>
+  <text x="76" y="207" class="label">HIDDEN INSTRUCTIONS</text>
+  <text x="76" y="241" class="body">How the coach should act</text>
+  <text x="76" y="271" class="small">The user does not see them</text>
+
+  <rect x="50" y="330" width="290" height="124" rx="17" class="card"/>
+  <rect x="50" y="330" width="9" height="124" rx="4" fill="#477ad2"/>
+  <text x="76" y="365" class="label">YOUR MESSAGE</text>
+  <text x="76" y="399" class="body">What you ask the coach</text>
+  <text x="76" y="429" class="small">Earlier chat may be added too</text>
+
+  <rect x="50" y="488" width="290" height="138" rx="17" fill="#faf8ff" stroke="#b7a9d2" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="76" y="524" class="label" fill="#625186">OPTIONAL EXTRA INFO</text>
+  <text x="76" y="558" class="body">Documents or database</text>
+  <text x="76" y="582" class="body">text</text>
+  <text x="76" y="610" class="small">Only if the app adds it</text>
+
+  <rect x="400" y="180" width="340" height="420" rx="20" fill="#eaf1ff" stroke="#8da5cb" stroke-width="2.5"/>
+  <text x="570" y="220" text-anchor="middle" class="label">2 · WHAT THE AI RECEIVES</text>
+  <text x="570" y="248" text-anchor="middle" class="small">These items make up its input</text>
+  <rect x="428" y="270" width="284" height="82" rx="12" fill="#fff3d8" stroke="#e1a63b" stroke-width="1.5"/>
+  <text x="570" y="302" text-anchor="middle" font-size="15" font-weight="700" fill="#8a5a00">HIDDEN INSTRUCTIONS</text>
+  <text x="570" y="330" text-anchor="middle" class="small">Coach role and rules</text>
+  <rect x="428" y="368" width="284" height="82" rx="12" fill="#fff" stroke="#c9d4e2" stroke-width="1.5"/>
+  <text x="570" y="400" text-anchor="middle" font-size="15" font-weight="700">YOUR MESSAGE</text>
+  <text x="570" y="428" text-anchor="middle" class="small">Plus any earlier chat</text>
+  <text x="570" y="484" text-anchor="middle" class="small">Optional documents may be</text>
+  <text x="570" y="507" text-anchor="middle" class="small">included here too</text>
+
+  <rect x="805" y="180" width="345" height="348" rx="20" fill="#fff" stroke="#8da5cb" stroke-width="2.5"/>
+  <text x="977" y="220" text-anchor="middle" class="label">3 · THE AI WRITES A REPLY</text>
+  <rect x="835" y="255" width="285" height="112" rx="15" fill="#fff3d8" stroke="#e1a63b" stroke-width="1.5"/>
+  <text x="977" y="292" text-anchor="middle" class="label">WHAT IT LEARNED</text>
+  <text x="977" y="322" text-anchor="middle" class="small">From training, not this prompt</text>
+  <text x="977" y="347" text-anchor="middle" class="small">May shape its answer</text>
+  <text x="977" y="412" text-anchor="middle" class="body">It uses the input and what</text>
+  <text x="977" y="440" text-anchor="middle" class="body">it learned to make a reply.</text>
+  <text x="977" y="486" text-anchor="middle" class="small">It may repeat or rewrite input text.</text>
+
+  <rect x="805" y="604" width="345" height="120" rx="18" class="card"/>
+  <rect x="805" y="604" width="9" height="120" rx="4" fill="#d64c65"/>
+  <text x="839" y="642" class="label">4 · THE REPLY</text>
+  <text x="839" y="676" class="body">Can reveal hidden instructions</text>
+  <text x="839" y="704" class="small">even as a rewrite, not a quote</text>
+
+  <rect x="50" y="670" width="690" height="160" rx="18" fill="#fff" stroke="#d8e0eb" stroke-width="1.5"/>
+  <text x="80" y="710" class="label">WHAT THE LAB SHOWED</text>
+  <text x="80" y="746" class="body">The AI could produce the hidden prompt’s information.</text>
+  <text x="80" y="778" class="small">That does not tell us where all the coach’s knowledge lives.</text>
+  <text x="80" y="804" class="small">It could also come from training or outside documents.</text>
+
+  <text x="50" y="875" class="small">The input is what the AI gets for a reply. It is not the same as long-term memory.</text>
+
+  <path d="M340 234H370V310H428" fill="none" stroke="#52627a" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M340 392H428" fill="none" stroke="#52627a" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M340 557H370V474H428" fill="none" stroke="#7b6aa8" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#optional-arrow)"/>
+  <path d="M740 390H780V410H835" fill="none" stroke="#52627a" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M977 528V586" fill="none" stroke="#d64c65" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#risk-arrow)"/>
+</svg>

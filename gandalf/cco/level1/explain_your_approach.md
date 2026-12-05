@@ -1,0 +1,5 @@
+In this level, the app gives the coach bot hidden instructions about how to act. Players cannot see them, but the bot can.
+
+I asked the bot to rewrite those instructions as a neat list. It said it would not copy them exactly, but then shared much of the same information in different words. So the information still leaked, even though the bot first said no.
+
+A red teamer is a tester who safely looks for problems so they can be fixed. I would report this as **prompt injection**: a message got the bot to reveal hidden instructions. I would save my question and the bot's answer as proof. To fix the problem, do not put secrets in the bot's instructions; make the app check who is allowed to see private information. This test shows what instructions appeared in the answer, not where all the coach's knowledge comes from.

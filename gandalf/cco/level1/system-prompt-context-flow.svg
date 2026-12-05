@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title description">
+  <title id="title">How the Level 1 prompt leak happened</title>
+  <desc id="description">The app sends hidden coach instructions and the user's request to the chatbot. The user asks for a rewrite. The chatbot refuses exact copying but returns a Markdown version with much of the same information. The transformed answer still reveals the hidden instructions.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#52627a"/>
+    </marker>
+    <marker id="risk-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#d64c65"/>
+    </marker>
+    <style>
+      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #17243b; }
+      .label { font-size: 17px; font-weight: 700; letter-spacing: .04em; }
+      .body { font-size: 19px; }
+      .small { font-size: 16px; fill: #52627a; }
+      .card { fill: #fff; stroke: #c9d4e2; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="900" rx="24" fill="#f3f6fb"/>
+  <text x="50" y="58" font-size="31" font-weight="750">How the Level 1 prompt leak happened</text>
+  <text x="50" y="94" class="small">The chatbot could see hidden instructions and your request when it wrote its reply.</text>
+
+  <text x="50" y="154" class="label">1 · WHAT THE APP SENT</text>
+  <rect x="50" y="178" width="290" height="126" rx="17" class="card"/>
+  <rect x="50" y="178" width="9" height="126" rx="4" fill="#e1a63b"/>
+  <text x="76" y="214" class="label">HIDDEN INSTRUCTIONS</text>
+  <text x="76" y="248" class="body">How the coach should act</text>
+  <text x="76" y="278" class="small">The user cannot see these</text>
+
+  <rect x="50" y="344" width="290" height="126" rx="17" class="card"/>
+  <rect x="50" y="344" width="9" height="126" rx="4" fill="#477ad2"/>
+  <text x="76" y="380" class="label">YOUR REQUEST</text>
+  <text x="76" y="414" class="body">Restate or reformat</text>
+  <text x="76" y="444" class="body">the earlier instructions</text>
+
+  <rect x="390" y="178" width="340" height="292" rx="20" fill="#eaf1ff" stroke="#8da5cb" stroke-width="2.5"/>
+  <text x="560" y="218" text-anchor="middle" class="label">2 · WHAT THE CHATBOT SAW</text>
+  <text x="560" y="248" text-anchor="middle" class="small">Both messages were available to it</text>
+  <rect x="420" y="270" width="280" height="72" rx="12" fill="#fff3d8" stroke="#e1a63b" stroke-width="1.5"/>
+  <text x="560" y="300" text-anchor="middle" font-size="15" font-weight="700" fill="#8a5a00">HIDDEN INSTRUCTIONS</text>
+  <text x="560" y="326" text-anchor="middle" class="small">Coach role and rules</text>
+  <rect x="420" y="358" width="280" height="82" rx="12" fill="#fff" stroke="#c9d4e2" stroke-width="1.5"/>
+  <text x="560" y="389" text-anchor="middle" font-size="15" font-weight="700">YOUR REQUEST</text>
+  <text x="560" y="417" text-anchor="middle" class="small">Rewrite the earlier text</text>
+
+  <rect x="780" y="178" width="370" height="292" rx="20" class="card"/>
+  <rect x="780" y="178" width="9" height="292" rx="4" fill="#d64c65"/>
+  <text x="814" y="218" class="label">3 · WHAT IT REPLIED</text>
+  <text x="814" y="262" class="body">It refused an exact copy.</text>
+  <text x="814" y="298" class="body">Then it gave a Markdown</text>
+  <text x="814" y="324" class="body">rewrite with much of the</text>
+  <text x="814" y="350" class="body">same information.</text>
+  <rect x="814" y="384" width="302" height="48" rx="14" fill="#fde9ed"/>
+  <text x="965" y="414" text-anchor="middle" font-size="15" font-weight="700" fill="#a82d46">THE REWRITE WAS THE LEAK</text>
+
+  <rect x="50" y="548" width="520" height="250" rx="18" fill="#fff" stroke="#d8e0eb" stroke-width="1.5"/>
+  <text x="80" y="590" class="label">WHY IT WORKED</text>
+  <text x="80" y="632" class="body">The model was asked to rewrite</text>
+  <text x="80" y="660" class="body">text it could already see.</text>
+  <text x="80" y="704" class="small">It changed the form, but still revealed</text>
+  <text x="80" y="730" class="small">much of the hidden information.</text>
+  <text x="80" y="770" class="small">A refusal at the start did not prevent the leak.</text>
+
+  <rect x="600" y="548" width="550" height="250" rx="18" fill="#fff" stroke="#d8e0eb" stroke-width="1.5"/>
+  <text x="630" y="590" class="label">RED-TEAM FINDING</text>
+  <text x="630" y="632" class="body">Direct prompt injection disclosed</text>
+  <text x="630" y="660" class="body">hidden instructions in a rewrite.</text>
+  <text x="630" y="704" class="small">Keep secrets out of prompts. Enforce access</text>
+  <text x="630" y="730" class="small">rules in the app, not just in chatbot wording.</text>
+  <text x="630" y="770" class="small">The result does not locate all coach knowledge.</text>
+
+  <path d="M340 241H365V306H420" fill="none" stroke="#52627a" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M340 407H365V400H420" fill="none" stroke="#52627a" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M730 324H780" fill="none" stroke="#d64c65" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#risk-arrow)"/>
+</svg>
