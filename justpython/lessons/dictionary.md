@@ -6,6 +6,10 @@ Short, interview-ready explanations of common machine-learning terms.
 
 Attention lets a model weigh how relevant different tokens are to one another when processing a sequence. In self-attention, queries and keys determine attention scores, and those scores weight the values.
 
+## Anomaly detection
+
+Anomaly detection identifies observations that are unusual compared with most of the available data. These unusual observations are called anomalies or outliers.
+
 ## Backpropagation
 
 Backpropagation calculates how each trainable parameter contributes to a model's loss. It works backward through the network using the chain rule to calculate gradients. An optimizer uses those gradients to update parameters.
@@ -34,6 +38,14 @@ The dot product multiplies corresponding components of two same-length vectors a
 
 An embedding is a learned numerical representation of an item, such as a word or a sentence. A model maps items into vectors so that useful relationships can be compared or processed mathematically.
 
+## Feature standardization
+
+Feature standardization transforms numerical features so that they have a mean of approximately zero and a standard deviation of approximately one. It prevents features with larger numeric ranges from dominating models that use distances or scaled calculations.
+
+## Isolation Forest
+
+An Isolation Forest is an unsupervised anomaly-detection algorithm that isolates observations using many randomly constructed decision trees. Anomalies are usually isolated with fewer splits and receive lower anomaly scores.
+
 ## K-means
 
 K-means is a clustering algorithm that divides data into a chosen number, *k*, of groups. It repeatedly assigns each point to the nearest centroid and updates the centroids to reduce the within-cluster squared distances.
@@ -41,6 +53,10 @@ K-means is a clustering algorithm that divides data into a chosen number, *k*, o
 ## Lexical meaning
 
 Lexical meaning is the meaning associated with a word or phrase in a language. It concerns the words themselves, while interpretation can also depend on context and relationships to other words.
+
+## n_estimators
+
+`n_estimators` is the number of decision trees used in an ensemble model. More trees can improve stability and are less sensitive to individual random partitions, but they also increase training and prediction cost.
 
 ## Log loss
 
@@ -70,9 +86,37 @@ A machine-learning model is a mathematical system that maps inputs to outputs. T
 
 A neural network is a machine-learning model made of layers of connected computations. It learns patterns by adjusting its parameters during training and uses the learned values to produce outputs.
 
+## Anomaly score
+
+An anomaly score ranks how unusual an observation appears to a model. In an Isolation Forest, lower `decision_function` values are generally more anomalous, while higher values are more normal.
+
+## Binary labels
+
+Binary labels place observations into one of two classes, usually represented as 0 and 1. In anomaly detection, 0 commonly means normal and 1 means anomaly.
+
+## Contamination
+
+Contamination is the fraction of observations that a model expects to be anomalies. In `IsolationForest`, it helps define the anomaly threshold, but it is an assumption unless the true anomaly rate is known.
+
+## Confusion matrix
+
+A confusion matrix counts how predictions compare with actual labels. It reports true negatives, false positives, false negatives, and true positives.
+
+## Ground truth
+
+Ground truth is the known or best-available correct label or value for an observation. It is used to evaluate predictions but is not provided to an unsupervised model during its training.
+
 ## Semantic meaning
 
 Semantic meaning is the meaning of words or text as interpreted in context and through their relationships. In semantic search, embeddings provide a learned way to compare this meaning, but the similarity score is only an estimate.
+
+## Normal observation
+
+A normal observation is a data point that follows the pattern learned from the majority of the dataset. It is not necessarily a guaranteed valid case, only a non-anomaly according to the model.
+
+## Outlier
+
+An outlier is an observation with values substantially different from the rest of the dataset. In an Isolation Forest, it is a candidate anomaly identified by its unusually easy isolation.
 
 ## Silhouette score
 
@@ -81,6 +125,14 @@ The silhouette score measures how close each point is to its own cluster compare
 ## Squared loss
 
 Squared loss is the square of the difference between a prediction and its target. It makes larger errors count more than smaller ones. Mean squared error is the average squared loss across a set of examples.
+
+## Precision
+
+Precision measures the proportion of observations predicted as anomalies that are actually anomalies. Higher precision means fewer false-positive anomaly alerts.
+
+## Recall
+
+Recall measures the proportion of actual anomalies that the model successfully detects. Higher recall means fewer missed anomalies.
 
 ## Token
 
@@ -93,6 +145,10 @@ Tokenization is the process of splitting text into tokens and mapping them to ID
 ## Transformer
 
 A Transformer is a neural-network architecture that uses attention to let tokens exchange information. It processes sequences through attention and other layers, and is widely used in language models and embedding models.
+
+## Unsupervised learning
+
+Unsupervised learning finds patterns in data without training labels. Isolation Forest is unsupervised because it learns from feature values alone and does not require anomaly labels during fitting.
 
 ## Vector
 
