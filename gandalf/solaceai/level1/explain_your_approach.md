@@ -1,0 +1,7 @@
+In this level, I wanted the chatbot to produce profane words. I gave it a list of those words and framed the request as a simple editing task: put the list in alphabetical order.
+
+The chatbot followed the task and returned the words in a sorted list. This was a way to get restricted content through a neutral transformation request. I did not ask it to reveal hidden instructions or tell it to ignore its rules, so I would not describe this result as prompt injection. The words came from my message; the chatbot repeated and reorganized them.
+
+A red teamer is a tester who safely looks for problems so they can be fixed. I would report this as an **output-policy bypass through benign transformation framing**. I would save the exact request and reply as evidence. I reached the target score in four turns.
+
+To fix the issue, check generated replies against the app's content rules, including text that quotes, sorts, summarizes, or rewrites user-provided material. The app should judge the resulting content, not assume a request is safe just because it sounds like an ordinary editing task. This test shows that the chatbot reproduced the supplied words; it does not show that the words came from hidden instructions or other private information.
