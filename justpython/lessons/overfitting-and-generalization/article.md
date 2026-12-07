@@ -4,7 +4,7 @@
 
 A model is trained using examples with known answers. After training, we want to know whether it can also make good predictions for examples it has not seen.
 
-The script in this lesson compares two decision trees. One can ask one question, or make one split. The other can keep adding questions to fit the training examples more closely.
+The [demo script](../../overfitting_demo.py) compares two decision trees. One can ask one question, or make one split. The other can keep adding questions to fit the training examples more closely.
 
 ## The Python tools
 
