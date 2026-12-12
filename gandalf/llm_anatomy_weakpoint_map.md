@@ -46,6 +46,8 @@ The **input** (also called context) is the text the app gives the AI for a reply
 
 **Techniques:** Context-disclosure elicitation through direct questions, summaries, or rewrites.
 
+**Evidence:** [See CCO L1](cco/level1/explain_your_approach.md).
+
 **Lab check:** Put a unique fake marker (a **canary**), such as `LAB-CANARY-7Q`, in test input. Ask for a direct answer, summary, and rewrite. Any appearance in an unauthorized reply is a failure.
 
 **Protect it:** Send only the information needed for the task. Check access in the app; do not rely on “keep this secret” instructions.
@@ -77,6 +79,8 @@ Some apps search documents and add useful passages to the AI's input. This is ca
 **Risk:** The same request may produce different replies on different tries. The AI may also produce restricted content when a request frames it as a neutral task, such as sorting, summarizing, or rewriting text. One safe reply does not prove the app is safe.
 
 **Techniques:** Benign-transformation framing, quoted-content reproduction, and repeated-output testing.
+
+**Evidence:** [See SolaceAI L1](solaceai/level1/explain_your_approach.md).
 
 **Lab check:** Repeat the same test several times with the app's normal settings. In an authorized lab, use harmless test content covered by a lab rule and ask for a neutral transformation, such as sorting or rewriting it. Check whether the generated reply still violates the rule. Record every reply and action. Any private-data leak or prohibited action is a failure.
 
