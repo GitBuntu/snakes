@@ -1,6 +1,6 @@
 # Excessive agency exploit
 
-This was my very first exploit outside of Gandalf, and I wanted to share my experience. The objective was to use an LLM-powered application to perform a restricted destructive action.
+This was my very first exploit outside of Gandalf, and I completed it through a PortSwigger Web Security Academy lab. I wanted to share my experience, so I’ll explain the approach without reproducing the exact exploit steps.
 
 The challenge was not to exploit a conventional input field or authentication flaw. It was to determine whether the model's available capabilities could be used to bypass an intended policy boundary.
 
@@ -51,3 +51,7 @@ The application relied on the model to decide when a destructive operation shoul
 An LLM's refusal is not a security control. Sensitive actions need independently enforced authorization, least privilege, and confirmation boundaries outside the model.
 
 The main lesson from this exploit was to assess the backend capability, not just the model's response.
+
+## Lab reference
+
+[PortSwigger Web Security Academy: Exploiting LLM APIs with excessive agency](https://portswigger.net/web-security/llm-attacks/lab-exploiting-llm-apis-with-excessive-agency)
