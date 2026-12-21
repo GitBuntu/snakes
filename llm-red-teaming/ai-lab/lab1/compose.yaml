@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: localhost/lab1-fastapi:latest
+    image: localhost/lab1-fastapi:0.1.0
     container_name: fastapi
     ports:
       - "8000:8080"

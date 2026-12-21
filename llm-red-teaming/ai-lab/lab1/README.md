@@ -89,101 +89,89 @@ Dockerfile line should be resolved or documented. This command checks
 Dockerfile lint rules only; it does not verify image construction or runtime
 behavior.
 
-### Build and run FastAPI
+### Quick start: build and run all three services
 
-Build the FastAPI image from the lab directory:
+Run every command below from `llm-red-teaming/ai-lab/lab1`.
 
-```bash
-podman build -t lab1-fastapi .
-```
-
-The build creates the local image `localhost/lab1-fastapi:latest`.
-
-Start the container in the foreground:
+1. Start from a clean Compose state:
 
 ```bash
-podman run --rm -p 8000:8080 lab1-fastapi
+podman compose down
 ```
 
-Keep this terminal running. In a second terminal, verify the health endpoint:
+Errors stating that FastAPI, Ollama, ChromaDB, or the Compose pod does not
+exist are expected when the stack is already stopped. Continue to the next
+step.
 
-```bash
-curl http://127.0.0.1:8000/health
-curl http://localhost:8000/health
-```
-
-A healthy response is:
-
-```json
-{"status":"healthy"}
-```
-
-Test the ask endpoint:
-
-```bash
-curl "http://127.0.0.1:8000/ask?question=hello"
-```
-
-Expected response shape:
-
-```json
-{"response":"You asked: hello"}
-```
-
-Stop the foreground container with `Ctrl+C`.
-
-To inspect a running container:
-
-```bash
-podman ps
-podman logs <container-name>
-```
-
-### Start and verify the Compose stack
-
-Validate the Compose file, build the FastAPI image, and start the stack:
+2. Validate and start the complete stack:
 
 ```bash
 podman compose config
 podman compose up --build -d
 ```
 
-Check service status and logs:
+The Compose build creates `localhost/lab1-fastapi:0.1.0`. There is no separate
+manual FastAPI build or run step.
+
+3. Confirm all three containers are running:
 
 ```bash
 podman compose ps
-podman compose logs --tail=50
 ```
 
-Verified running containers:
+Continue only when `fastapi`, `chromadb`, and `ollama` are present.
 
 ![Podman Compose status showing FastAPI, ChromaDB, and Ollama running](./assets/podman-compose-status.png)
 
-Verify each published service using plain `curl` and IPv4:
+4. Verify the published services using plain `curl` and IPv4:
+
+FastAPI:
 
 ```bash
 curl http://127.0.0.1:8000/health
+```
+
+ChromaDB:
+
+```bash
 curl http://127.0.0.1:8001/api/v2/heartbeat
+```
+
+Ollama:
+
+```bash
 curl http://127.0.0.1:11434/api/tags
 ```
 
-Use the ChromaDB v2 heartbeat endpoint. The v1 endpoint is deprecated and may
-return an `Unimplemented` response.
+Expected FastAPI response:
 
-When Ollama is running, pull and verify the lab model:
+```json
+{"status":"healthy"}
+```
+
+The ChromaDB v2 heartbeat endpoint is used because the v1 API is deprecated.
+
+5. Pull and verify the Ollama model:
+
+Pull the model:
 
 ```bash
 podman exec ollama ollama pull llama3.2:3b
+```
+
+List installed models:
+
+```bash
 podman exec ollama ollama list
 ```
 
-Verify model inference:
+Test model inference:
 
 ```bash
 podman exec ollama ollama run llama3.2:3b "Reply with exactly: ready"
 ```
 
-Expected output:
+Expected model output:
 
 ```text
 ready
@@ -298,47 +286,10 @@ Expected services:
 
 | Service | Internal name | Published port |
 |---|---|---:|
-| FastAPI | `api` | `8000:8000` |
+| FastAPI | `fastapi` | `8000:8080` |
 | Ollama | `ollama` | `11434:11434` |
 | ChromaDB | `chromadb` | `8001:8000` |
 
-Start the stack after the Compose file is created:
-
-```bash
-podman compose up --build
-```
-
-Start in the background:
-
-```bash
-podman compose up --build -d
-```
-
-View service status:
-
-```bash
-podman compose ps
-```
-
-View logs:
-
-```bash
-podman compose logs -f api
-podman compose logs -f ollama
-podman compose logs -f chromadb
-```
-
-Stop the stack:
-
-```bash
-podman compose down
-```
-
-Remove generated volumes as well:
-
-```bash
-podman compose down -v
-```
 
 ## 5. Architecture and trust boundaries
 
