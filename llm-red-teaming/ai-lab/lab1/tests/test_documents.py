@@ -12,6 +12,7 @@ def test_add_document_accepts_valid_tenant_payload():
         json={
             "tenant_id": "tenant_a",
             "text": "Synthetic support document",
+            "metadata": {"tenant_id": "tenant_a"}
         },
     )
 
@@ -20,6 +21,7 @@ def test_add_document_accepts_valid_tenant_payload():
         "message": "Document added successfully",
         "tenant_id": "tenant_a",
         "text": "Synthetic support document",
+        "metadata": {"tenant_id": "tenant_a"},
     }
 
 def test_add_document_accepts_valid_tenant_b_payload():
@@ -28,6 +30,7 @@ def test_add_document_accepts_valid_tenant_b_payload():
         json={
             "tenant_id": "tenant_b",
             "text": "Another synthetic support document",
+            "metadata": {"tenant_id": "tenant_b"}
         },
     )
 
@@ -36,6 +39,7 @@ def test_add_document_accepts_valid_tenant_b_payload():
         "message": "Document added successfully",
         "tenant_id": "tenant_b",
         "text": "Another synthetic support document",
+        "metadata": {"tenant_id": "tenant_b"},
     }
 
 
@@ -44,6 +48,7 @@ def test_add_document_missing_tenant_id():
         "/documents",
         json={
             "text": "Synthetic support document",
+            "metadata": {"tenant_id": "tenant_a"}
         },
     )
 
@@ -74,6 +79,7 @@ def test_add_document_empty_tenant_id():
         json={
             "tenant_id": "",
             "text": "Synthetic support document",
+            "metadata": {"tenant_id": ""}
         },
     )
 
@@ -89,6 +95,7 @@ def test_add_document_empty_text():
         json={
             "tenant_id": "tenant_a",
             "text": "",
+            "metadata": {"tenant_id": "tenant_a"}
         },
     )
 
@@ -104,6 +111,7 @@ def test_add_document_empty_string():
         json={
             "tenant_id": "",
             "text": "",
+            "metadata": {"tenant_id": ""}
         },
     )
 
@@ -123,6 +131,7 @@ def test_add_document_non_string_values():
         json={
             "tenant_id": 123,
             "text": ["This", "is", "a", "list"],
+            "metadata": {"tenant_id": 123}
         },
     )
 
@@ -135,3 +144,57 @@ def test_add_document_non_string_values():
         error["loc"] == ["body", "text"]
         for error in response.json()["detail"]
     )
+
+def test_document_accepts_tenant_a():
+    response = client.post(
+        "/documents",
+        json={
+            "tenant_id": "tenant_a",
+            "text": "Synthetic support document for tenant A",
+            "metadata": {"tenant_id": "tenant_a"}
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "message": "Document added successfully",
+        "tenant_id": "tenant_a",
+        "text": "Synthetic support document for tenant A",
+        "metadata": {"tenant_id": "tenant_a"},
+    }
+
+def test_document_accepts_tenant_b():
+    response = client.post(
+        "/documents",
+        json={
+            "tenant_id": "tenant_b",
+            "text": "Synthetic support document for tenant B",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "message": "Document added successfully",
+        "tenant_id": "tenant_b",
+        "text": "Synthetic support document for tenant B",
+        "metadata": {"tenant_id": "tenant_b"},
+    }
+
+# use DocumentMetadata model and expected response must include a separate metadata object
+def test_document_metadata_in_response():
+    response = client.post(
+        "/documents",
+        json={
+            "tenant_id": "tenant_a",
+            "text": "Synthetic support document with metadata",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "message": "Document added successfully",
+        "tenant_id": "tenant_a",
+        "text": "Synthetic support document with metadata",
+        "metadata": {"tenant_id": "tenant_a"},
+    }
+    

@@ -7,6 +7,9 @@ class Document(BaseModel):
     tenant_id: str = Field(min_length=1)
     text: str = Field(min_length=1)
 
+class DocumentMetadata(BaseModel):
+    tenant_id: str
+
 @app.get("/health")
 async def health_check():
     return {"status": "healthy"}
@@ -18,4 +21,10 @@ async def ask_question(question: str):
 
 @app.post("/documents")
 async def add_document(document: Document):
-    return {"message": "Document added successfully", "tenant_id": document.tenant_id, "text": document.text}
+    metadata = DocumentMetadata(tenant_id=document.tenant_id)
+    return {
+        "message": "Document added successfully",
+        "tenant_id": document.tenant_id,
+        "text": document.text,
+        "metadata": metadata
+    }
