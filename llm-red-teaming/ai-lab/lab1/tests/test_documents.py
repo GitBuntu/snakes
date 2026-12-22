@@ -1,12 +1,17 @@
 from unittest.mock import patch
-
 from fastapi.testclient import TestClient
+import pytest
 
 with patch("chromadb.HttpClient"):
     from app.main import app
 
 
 client = TestClient(app)
+
+@pytest.fixture(autouse=True)
+def mock_storage():
+    with patch("app.main.collection"):
+        yield
 
 
 def test_add_document_accepts_valid_tenant_payload():
@@ -199,4 +204,17 @@ def test_document_metadata_in_response():
         "text": "Synthetic support document with metadata",
         "metadata": {"tenant_id": "tenant_a"},
     }
-    
+
+def test_add_document_stores_text_and_tenant_metadata():
+    import app.main as main
+
+    response = client.post(
+        "/documents",
+        json={"tenant_id": "tenant_a", "text": "Test document"},
+    )
+
+    assert response.status_code == 200
+    stored = main.collection.add.call_args.kwargs
+    assert stored["documents"] == ["Test document"]
+    assert stored["metadatas"] == [{"tenant_id": "tenant_a"}]
+    assert "embeddings" not in stored
