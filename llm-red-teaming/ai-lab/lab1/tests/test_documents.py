@@ -1,6 +1,9 @@
+from unittest.mock import patch
+
 from fastapi.testclient import TestClient
 
-from app.main import app
+with patch("chromadb.HttpClient"):
+    from app.main import app
 
 
 client = TestClient(app)
@@ -180,7 +183,6 @@ def test_document_accepts_tenant_b():
         "metadata": {"tenant_id": "tenant_b"},
     }
 
-# use DocumentMetadata model and expected response must include a separate metadata object
 def test_document_metadata_in_response():
     response = client.post(
         "/documents",
