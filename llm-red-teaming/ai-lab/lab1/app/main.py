@@ -24,7 +24,7 @@ async def ask_question(question: str):
 
 
 @app.post("/documents")
-async def add_document(document: Document):
+def add_document(document: Document):
     metadata = DocumentMetadata(tenant_id=document.tenant_id)
     document_id = str(uuid.uuid4())
     collection.add(
@@ -37,7 +37,7 @@ async def add_document(document: Document):
         "message": "Document added successfully",
         "tenant_id": document.tenant_id,
         "text": document.text,
-        "metadata": metadata
+        "metadata": metadata.model_dump()
     }
 
 @app.get("/documents")
