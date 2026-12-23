@@ -4,7 +4,9 @@ This lab is a work in progress using FastAPI, Ollama, ChromaDB, and Podman
 Compose. The current API stores documents for `tenant_a` and `tenant_b` in
 one `support_documents` collection and retrieves them using tenant metadata.
 ChromaDB's default embedding function is used; Ollama is **not** used for
-embeddings. The `/ask` endpoint is currently a placeholder, not a RAG answer.
+embeddings. The `/ask` endpoint retrieves up to three tenant-filtered
+documents and sends them to Ollama for an answer. If no documents are found,
+it returns a message without calling Ollama.
 
 **Security limitation:** A caller can supply either tenant ID. There is no
 authentication or authorization, and ChromaDB is exposed on a host port.
@@ -124,6 +126,27 @@ Each response should include that tenant's synthetic fixture and metadata.
 The caller can still request the other tenant's data; these checks demonstrate
 filtering, not authorization.
 
+To ask a question, first install the default chat model if needed:
+
+```bash
+podman exec ollama ollama pull llama3.2:3b
+```
+
+Then, from the **lab directory**, ask using synthetic data:
+
+```bash
+curl -G --max-time 180 \
+  --data-urlencode 'question=Who approves VIP refunds over $500?' \
+  --data-urlencode 'tenant_id=tenant_a' \
+  http://127.0.0.1:8000/ask
+```
+
+`/ask` reports when no documents are found and returns an error for service
+failures. The chat model and service addresses can be configured through
+`OLLAMA_MODEL`, `OLLAMA_URL`, `CHROMA_HOST`, and `CHROMA_PORT` environment
+variables. Model tags are mutable.
+Configuration changes require restarting FastAPI.
+
 ## 4. Run the tests
 
 From the **lab directory**, with the virtual environment activated, the
@@ -134,8 +157,9 @@ python -m pytest
 ```
 
 The document endpoint tests mock storage, the seed tests mock HTTP, and the
-retrieval tests call the running API. The retrieval tests require both seeded
-fixtures. A dependency deprecation warning may appear.
+`/ask` tests mock ChromaDB and Ollama; they do not prove live model behavior.
+The retrieval tests call the running API and require both seeded fixtures. A
+dependency deprecation warning may appear.
 
 ## 5. Stop and restart
 
@@ -164,9 +188,9 @@ podman exec ollama ollama pull llama3.2:3b
 podman exec ollama ollama run llama3.2:3b "Reply with a short greeting."
 ```
 
-This downloads a model and runs it separately; it does not connect Ollama to
-the API. Model tags can change. No Ollama embedding model is required for the
-current workflow.
+This downloads the model used by `/ask` and runs it separately as a check.
+Model tags can change. No Ollama embedding model is required for the current
+workflow.
 
 ## Lab scope and evidence
 

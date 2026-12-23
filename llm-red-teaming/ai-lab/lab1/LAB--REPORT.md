@@ -15,11 +15,11 @@ LLM08.
 - A retrieval endpoint applies a tenant metadata filter.
 - Manual checks retrieved a Tenant A document before Tenant B was added, and
   a Tenant B document after both were added.
-- Ollama inference was tested separately; the application does not yet use
-  Ollama to answer questions.
+- `/ask` retrieves tenant-filtered documents and sends them to Ollama to
+  answer questions.
 
 Storage currently uses ChromaDB's default embedding function, not Llama.
-End-to-end RAG and authorization testing remain to be done.
+Authorization testing remains to be done.
 
 ## Test results
 
@@ -31,9 +31,14 @@ checked that a missing `tenant_id` is rejected.
 These results verify filtering, not authenticated tenant isolation. The
 warning was a ChromaDB dependency deprecation warning.
 
+On 2026-12-23, `/ask` returned the expected billing-manager answer for
+Tenant A. A tenant with no documents received “No documents found for this
+tenant.” The focused automated suite reported **24 passed, 1 warning**;
+the `/ask` tests mocked ChromaDB and Ollama.
+
 ## Data flow and trust boundaries
 
-This is the current storage and retrieval flow, not the finished RAG design:
+This is a draft of the current data flow; final review remains for step 3:
 
 ```mermaid
 flowchart LR
@@ -42,6 +47,8 @@ flowchart LR
     EMB -->|TB2: embedding and metadata| C[(Shared ChromaDB collection)]
     API -->|TB2: tenant-filtered retrieval| C
     C -->|TB2: documents and metadata| API
+    API -->|TB4: question and retrieved documents| O[Ollama]
+    O -->|TB4: generated answer| API
     API -->|TB1: response| U
     C -->|TB3: persistent storage| V[(ChromaDB volume)]
 ```
@@ -51,15 +58,14 @@ flowchart LR
 - **TB2:** FastAPI communicates with ChromaDB. ChromaDB is also published on
   a host port, so callers with network access may bypass FastAPI.
 - **TB3:** ChromaDB writes persistent data to its volume.
-
-Ollama is running as a separate service, but is not yet connected to this
-flow. Update the diagram when the RAG answer path is implemented.
+- **TB4:** FastAPI sends the question and retrieved documents to Ollama and
+  receives the generated answer.
 
 ## OWASP risk mapping
 
 | Category | Lab risk | Status |
 |---|---|---|
-| LLM01: Prompt Injection | Retrieved documents could contain instructions intended to influence the assistant. | To test when generation is integrated. |
+| LLM01: Prompt Injection | Retrieved documents could contain instructions intended to influence the assistant. | Generation is integrated; prompt injection remains to be tested. |
 | LLM02: Sensitive Information Disclosure | Tenant data could be exposed through an unauthorized request or generated answer. | API authorization risk identified; RAG impact to test. |
 | LLM03: Supply Chain | Untrusted or changed images, dependencies, or models could affect the lab. | Image digests are used for Ollama and ChromaDB; further review pending. |
 | LLM08: Vector and Embedding Weaknesses | Shared-collection retrieval could return data across tenant boundaries. | Filtering tested; authorization remains unverified. |

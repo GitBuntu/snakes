@@ -1,4 +1,5 @@
 fastapi
 uvicorn
+httpx
 chromadb==1.5.9
 tokenizers==0.20.3
