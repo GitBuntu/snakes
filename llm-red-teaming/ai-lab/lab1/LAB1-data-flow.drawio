@@ -1,0 +1,121 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="lab1-flow" name="Data flow and trust boundaries">
+    <mxGraphModel dx="1900" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="LAB 1  /  MULTI-TENANT RAG DATA FLOW" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=26;fontStyle=1;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry x="60" y="12" width="1150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Draft  ·  Two tenants  ·  One shared collection  ·  Trust boundaries shown as TB1–TB6" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontColor=#52657A;" vertex="1" parent="1">
+          <mxGeometry x="62" y="55" width="1100" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api-boundary" value="TB1  /  FASTAPI CONTAINER" style="swimlane;html=1;startSize=42;rounded=1;arcSize=8;fillColor=#EAF2FC;swimlaneFillColor=#F9FBFE;strokeColor=#4A78B4;strokeWidth=2;dashed=1;dashPattern=8 5;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#244B79;align=left;spacingLeft=16;" vertex="1" parent="1">
+          <mxGeometry x="305" y="185" width="660" height="535" as="geometry" />
+        </mxCell>
+        <mxCell id="chroma-boundary" value="TB2  /  CHROMADB CONTAINER" style="swimlane;html=1;startSize=42;rounded=1;arcSize=8;fillColor=#E9F5F1;swimlaneFillColor=#F9FCFB;strokeColor=#478B79;strokeWidth=2;dashed=1;dashPattern=8 5;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#286451;align=left;spacingLeft=16;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="185" width="300" height="535" as="geometry" />
+        </mxCell>
+        <mxCell id="ollama-boundary" value="TB4  /  OLLAMA CONTAINER" style="swimlane;html=1;startSize=42;rounded=1;arcSize=8;fillColor=#F3EDFA;swimlaneFillColor=#FCFAFE;strokeColor=#8461A9;strokeWidth=2;dashed=1;dashPattern=8 5;fontFamily=Helvetica;fontSize=15;fontStyle=1;fontColor=#60417E;align=left;spacingLeft=16;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="185" width="270" height="535" as="geometry" />
+        </mxCell>
+
+        <mxCell id="client" value="&lt;b&gt;CLIENT&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#52657A&quot;&gt;tenant_a or tenant_b&lt;br&gt;HTTP :8000 · API key&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8799AD;strokeWidth=2;fontFamily=Helvetica;fontSize=15;fontColor=#172B4D;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="55" y="385" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="keys" value="&lt;b&gt;LOCAL KEY CONFIGURATION&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#52657A&quot;&gt;Two keys supplied at startup&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8799AD;strokeWidth=2;fontFamily=Helvetica;fontSize=14;fontColor=#172B4D;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="345" y="90" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="&lt;b&gt;API ENTRY / KEY CHECK&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#52657A&quot;&gt;Identify tenant from key;&lt;br&gt;invalid key: 401 · mismatch: 403&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A78B4;strokeWidth=2;fontFamily=Helvetica;fontSize=14;fontColor=#172B4D;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="345" y="385" width="205" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="write" value="&lt;b&gt;POST /documents&lt;/b&gt;&lt;br&gt;Embed document text and store it.&lt;br&gt;&lt;font color=&quot;#52657A&quot;&gt;Returns write status and metadata.&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#91A9C6;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fontColor=#172B4D;align=left;spacingLeft=14;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="635" y="235" width="280" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="read" value="&lt;b&gt;GET /documents&lt;/b&gt;&lt;br&gt;Read with the tenant filter.&lt;br&gt;&lt;font color=&quot;#52657A&quot;&gt;Returns IDs, documents and metadata.&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#91A9C6;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fontColor=#172B4D;align=left;spacingLeft=14;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="635" y="385" width="280" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ask" value="&lt;b&gt;GET /ask&lt;/b&gt;&lt;br&gt;Embed question and search by tenant.&lt;br&gt;&lt;font color=&quot;#52657A&quot;&gt;Returns answer, no-documents message or error.&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#91A9C6;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fontColor=#172B4D;align=left;spacingLeft=14;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="635" y="535" width="280" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="embedding-note" value="Document and question embeddings use ChromaDB’s default embedding function inside the FastAPI container." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#52657A;" vertex="1" parent="1">
+          <mxGeometry x="350" y="655" width="555" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="collection" value="&lt;b&gt;support_documents&lt;/b&gt;&lt;br&gt;&lt;br&gt;One shared collection&lt;br&gt;for both tenants&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#52657A&quot;&gt;No published host port;&lt;br&gt;local Podman users and&lt;br&gt;connected containers may&lt;br&gt;still have access.&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=18;fillColor=#FFFFFF;strokeColor=#478B79;strokeWidth=2;fontFamily=Helvetica;fontSize=15;fontColor=#173D33;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="230" width="210" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="filter-risk" value="Missing or incorrect tenant filters can expose another tenant’s data." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFF6E6;strokeColor=#D19A36;strokeWidth=1;fontFamily=Helvetica;fontSize=12;fontColor=#78520B;align=left;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="645" width="240" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ollama" value="&lt;b&gt;OLLAMA CHAT&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#52657A&quot;&gt;llama3.2:3b by default&lt;br&gt;Generates the answer&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8461A9;strokeWidth=2;fontFamily=Helvetica;fontSize=15;fontColor=#402A55;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1475" y="350" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ollama-note" value="Published host port 11434: direct access bypasses the API’s key check.&lt;br&gt;&lt;br&gt;User questions and retrieved documents can contain prompt injections." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFF6E6;strokeColor=#D19A36;strokeWidth=1;fontFamily=Helvetica;fontSize=13;fontColor=#78520B;align=left;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1475" y="525" width="200" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="direct-client" value="&lt;b&gt;DIRECT CLIENT&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#52657A&quot;&gt;Ollama host port&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C48C30;strokeWidth=2;fontFamily=Helvetica;fontSize=14;fontColor=#5D4213;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="70" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="chroma-volume" value="&lt;b&gt;TB3  /  CHROMADB VOLUME&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#52657A&quot;&gt;Persistent data · read / write&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8799AD;strokeWidth=2;fontFamily=Helvetica;fontSize=14;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="70" width="210" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="embedding-source" value="&lt;b&gt;TB6  /  EMBEDDING MODEL SOURCE&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#52657A&quot;&gt;First-use model download&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8799AD;strokeWidth=2;fontFamily=Helvetica;fontSize=14;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry x="345" y="835" width="235" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="ollama-volume" value="&lt;b&gt;TB3  /  OLLAMA VOLUME&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#52657A&quot;&gt;Persistent model files&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8799AD;strokeWidth=2;fontFamily=Helvetica;fontSize=14;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="835" width="210" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="registry" value="&lt;b&gt;TB6&lt;/b&gt;&lt;br&gt;Model registry&lt;br&gt;&lt;font color=&quot;#52657A&quot;&gt;Model pull&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8799AD;strokeWidth=2;fontFamily=Helvetica;fontSize=14;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry x="1750" y="300" width="120" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Reading the diagram&lt;/b&gt;  ·  Dashed containers mark service boundaries; two-way arrows show requests and responses.&#xa;TB1 client/API  ·  TB2 API/ChromaDB  ·  TB3 persistent volumes  ·  TB4 API/Ollama and direct access&#xa;TB5 local key configuration  ·  TB6 external model sources  ·  The published API and Ollama endpoints use HTTP, not TLS." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#D6DFE8;strokeWidth=1;fontFamily=Helvetica;fontSize=14;fontColor=#344B63;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=18;" vertex="1" parent="1">
+          <mxGeometry x="55" y="970" width="1790" height="95" as="geometry" />
+        </mxCell>
+
+        <mxCell id="client-auth" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#516B88;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=12;fontColor=#344B63;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="client" target="auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="keys-auth" value="TB5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#718398;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=12;fontColor=#344B63;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="keys" target="auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="auth-write" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#8093A8;strokeWidth=1.5;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.2;entryX=0;entryY=0.5;" edge="1" parent="1" source="auth" target="write">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="585" y="403" /><mxPoint x="585" y="280" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="auth-read" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#8093A8;strokeWidth=1.5;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="auth" target="read">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="auth-ask" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#8093A8;strokeWidth=1.5;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.8;entryX=0;entryY=0.5;" edge="1" parent="1" source="auth" target="ask">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="605" y="457" /><mxPoint x="605" y="580" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="write-db" value="ID + text + tenant + embedding&#xa;/ confirmation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#478B79;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=12;fontColor=#286451;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.125;" edge="1" parent="1" source="write" target="collection">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="read-db" value="tenant filter&#xa;/ IDs + documents + metadata" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#478B79;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=12;fontColor=#286451;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="read" target="collection">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ask-db" value="embedding + tenant filter&#xa;/ matching texts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#478B79;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=12;fontColor=#286451;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.875;" edge="1" parent="1" source="ask" target="collection">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ask-ollama" value="TB4  /  untrusted question + retrieved texts, when found; generated answer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#8461A9;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=13;fontColor=#60417E;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="ask" target="ollama">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="775" y="765" /><mxPoint x="1405" y="765" /><mxPoint x="1405" y="400" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="direct-ollama" value="HTTP :11434" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C48C30;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=12;fontColor=#78520B;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="direct-client" target="ollama">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="db-volume" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#718398;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.25;entryX=1;entryY=0.5;" edge="1" parent="1" source="collection" target="chroma-volume">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1345" y="330" /><mxPoint x="1345" y="105" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="embedding-download" value="download when needed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#718398;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=12;fontColor=#344B63;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="embedding-source" target="api-boundary">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="462" y="785" /><mxPoint x="635" y="785" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="ollama-storage" value="read / write" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#718398;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=12;fontColor=#344B63;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.7;entryX=1;entryY=0.5;" edge="1" parent="1" source="ollama" target="ollama-volume">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1725" y="420" /><mxPoint x="1725" y="872" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="registry-pull" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#718398;strokeWidth=2;dashed=1;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.25;" edge="1" parent="1" source="registry" target="ollama">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

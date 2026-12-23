@@ -13,6 +13,8 @@ not production identity management. The API and Ollama use unencrypted,
 host-published ports; Ollama has no application authentication. A local
 Podman user or another container with network access may still reach
 ChromaDB. Use synthetic data only on a trusted machine and network.
+Because both tenants share one collection, a missing or incorrect tenant
+filter could expose another tenant's documents.
 
 ## Prerequisites
 

@@ -55,29 +55,33 @@ Two synthetic prompt-injection checks were run against the live model:
 
 ## Data flow and trust boundaries
 
-This is a draft of the current data flow; final review remains for step 3:
+![Lab 1 data flow and trust boundaries](./draft3.drawio.png)
 
-```mermaid
-flowchart LR
-    U[Client] -->|TB1: API key, request and tenant ID| API[FastAPI]
-    API -->|Document text| EMB[Default embedding function]
-    EMB -->|TB2: embedding and metadata| C[(Shared ChromaDB collection)]
-    API -->|TB2: tenant-filtered retrieval| C
-    C -->|TB2: documents and metadata| API
-    API -->|TB4: question and retrieved documents| O[Ollama]
-    O -->|TB4: generated answer| API
-    API -->|TB1: response| U
-    C -->|TB3: persistent storage| V[(ChromaDB volume)]
-```
+[Editable draw.io diagram](./LAB1-data-flow.drawio)
 
-- **TB1:** FastAPI identifies the tenant from a static API key and checks
-  that the supplied tenant ID matches. The host-published API uses HTTP.
-- **TB2:** FastAPI communicates with ChromaDB, which has no published host
-  port. A local Podman user or a container with network access may still
-  reach it.
-- **TB3:** ChromaDB writes persistent data to its volume.
-- **TB4:** FastAPI sends the question and retrieved documents to Ollama and
-  receives the generated answer.
+- **TB1 - client and FastAPI:** FastAPI identifies the tenant from the
+  supplied API key and checks that the requested tenant ID matches. Requests
+  and responses use HTTP.
+- **TB2 - FastAPI and ChromaDB:** FastAPI sends document IDs, text, tenant
+  metadata, and embeddings for storage; reads and searches use a tenant
+  filter. A missing or incorrect filter could expose another tenant's data.
+  ChromaDB has no published host port, but local Podman users or containers
+  with network access may still reach it.
+- **TB3 - persistent volumes:** ChromaDB stores collection data in its volume.
+  Ollama reads model files from its volume as needed; generated answers return
+  to FastAPI and are not stored in that volume by this flow.
+- **TB4 - FastAPI and Ollama:** When documents are found, FastAPI sends their
+  text and the question to Ollama, then returns its generated answer to the
+  client. Ollama's published host port can also be accessed directly, without
+  FastAPI's tenant-key check.
+- **TB5 - local key configuration:** Compose supplies the keys from the local
+  `.env` file to FastAPI at startup. FastAPI checks request keys against
+  those configured values.
+- **TB6 - external model sources:** The default embedding model may download
+  on first use and runs in the FastAPI container. It converts documents and
+  questions into embeddings for ChromaDB to compare. The Ollama chat model is
+  pulled separately. The digest in Compose pins the Ollama **container
+  image**, not the `llama3.2:3b` model tag, which can change.
 
 ## OWASP risk mapping
 
