@@ -16,6 +16,23 @@ ChromaDB. Use synthetic data only on a trusted machine and network.
 Because both tenants share one collection, a missing or incorrect tenant
 filter could expose another tenant's documents.
 
+## Security contract
+
+1. **What private data can the system see?** FastAPI can access tenant
+   documents in the shared collection and the tenant API keys in its
+   configuration. For `/ask`, Ollama receives the question and retrieved
+   documents, but the application does not include API keys in that prompt.
+   The lab uses synthetic data.
+2. **What external or untrusted text can reach it?** Clients submit questions
+   and documents. Retrieved documents and questions can contain misleading
+   or malicious instructions.
+3. **What actions or exfiltration paths are possible?** Clients can write and
+   read authorized tenant documents and request answers. The model generates
+   responses but has no application-provided tools or autonomous actions.
+   A response could disclose data if authorization or tenant filtering
+   failed. Host-published HTTP is unencrypted, and local Podman users or
+   connected containers may be able to access ChromaDB directly.
+
 ## Prerequisites
 
 - Ubuntu, Podman, and `podman-compose`. This lab has been run with Podman
