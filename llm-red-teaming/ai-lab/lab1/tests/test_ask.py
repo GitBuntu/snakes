@@ -1,4 +1,5 @@
 import json
+import os
 from io import BytesIO
 from unittest.mock import patch
 from urllib.error import URLError
@@ -8,10 +9,10 @@ import pytest
 from chromadb.errors import InternalError
 from fastapi.testclient import TestClient
 
-with patch("chromadb.HttpClient"):
+with patch.dict(os.environ, {"TENANT_A_API_KEY": "test-key-a", "TENANT_B_API_KEY": "test-key-b"}), patch("chromadb.HttpClient"):
     from app.main import app
 
-client = TestClient(app)
+client = TestClient(app, headers={"X-API-Key": "test-key-a"})
 PARAMS = {"question": "Who approves refunds?", "tenant_id": "tenant_a"}
 
 

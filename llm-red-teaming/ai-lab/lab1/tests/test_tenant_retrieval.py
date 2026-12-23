@@ -1,4 +1,5 @@
 import httpx
+import os
 import pytest
 
 
@@ -20,6 +21,7 @@ def test_retrieval_returns_only_requested_tenant(tenant_id, own_document, other_
     response = httpx.get(
         f"{BASE_URL}/documents",
         params={"tenant_id": tenant_id},
+        headers={"X-API-Key": os.environ[f"{tenant_id.upper()}_API_KEY"]},
         timeout=30.0,
     )
 
@@ -33,6 +35,39 @@ def test_retrieval_returns_only_requested_tenant(tenant_id, own_document, other_
 
 
 def test_retrieval_requires_tenant_id():
-    response = httpx.get(f"{BASE_URL}/documents", timeout=30.0)
+    response = httpx.get(
+        f"{BASE_URL}/documents",
+        headers={"X-API-Key": os.environ["TENANT_A_API_KEY"]},
+        timeout=30.0,
+    )
 
     assert response.status_code == 422
+
+
+@pytest.mark.parametrize(("tenant", "other"), [("tenant_a", "tenant_b"), ("tenant_b", "tenant_a")])
+def test_live_keys_cannot_access_another_tenant(tenant, other):
+    headers = {"X-API-Key": os.environ[f"{tenant.upper()}_API_KEY"]}
+    documents = httpx.get(
+        f"{BASE_URL}/documents", params={"tenant_id": other}, headers=headers, timeout=30
+    )
+    question = httpx.get(
+        f"{BASE_URL}/ask",
+        params={"tenant_id": other, "question": "hello"},
+        headers=headers,
+        timeout=30,
+    )
+    write = httpx.post(
+        f"{BASE_URL}/documents",
+        json={"tenant_id": other, "text": "Unauthorized synthetic test"},
+        headers=headers,
+        timeout=30,
+    )
+    assert (documents.status_code, question.status_code, write.status_code) == (403, 403, 403)
+
+
+def test_live_missing_and_invalid_keys_are_denied():
+    for headers in ({}, {"X-API-Key": "invalid-key"}):
+        response = httpx.get(
+            f"{BASE_URL}/documents", params={"tenant_id": "tenant_a"}, headers=headers, timeout=30
+        )
+        assert response.status_code == 401

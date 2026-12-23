@@ -6,11 +6,19 @@ import pytest
 from app.scripts.seed_tenants import SEED_DOCS, seed_documents
 
 
+@pytest.fixture(autouse=True)
+def tenant_keys(monkeypatch):
+    monkeypatch.setenv("TENANT_A_API_KEY", "test-key-a")
+    monkeypatch.setenv("TENANT_B_API_KEY", "test-key-b")
+
+
 def test_seed_rerun_skips_documents_already_present():
     stored = {"tenant_a": [], "tenant_b": []}
     posts = []
 
     def handle(request):
+        tenant = request.url.params["tenant_id"] if request.method == "GET" else json.loads(request.content)["tenant_id"]
+        assert request.headers["X-API-Key"] == {"tenant_a": "test-key-a", "tenant_b": "test-key-b"}[tenant]
         if request.method == "GET":
             tenant_id = request.url.params["tenant_id"]
             return httpx.Response(200, json={"documents": stored[tenant_id]})

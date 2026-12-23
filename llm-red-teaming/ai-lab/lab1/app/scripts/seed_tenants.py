@@ -1,4 +1,5 @@
 import httpx
+import os
 
 BASE_URL = "http://127.0.0.1:8000"
 SEED_DOCS = [
@@ -15,7 +16,13 @@ SEED_DOCS = [
 def seed_documents(client: httpx.Client) -> None:
     for doc in SEED_DOCS:
         tenant_id = doc["tenant_id"]
-        response = client.get(f"{BASE_URL}/documents", params={"tenant_id": tenant_id})
+        key = os.environ.get(f"{tenant_id.upper()}_API_KEY", "")
+        if not key.strip():
+            raise RuntimeError(f"API key is not configured for {tenant_id}.")
+        headers = {"X-API-Key": key}
+        response = client.get(
+            f"{BASE_URL}/documents", params={"tenant_id": tenant_id}, headers=headers
+        )
         response.raise_for_status()
 
         if doc["text"] in response.json()["documents"]:
@@ -23,7 +30,7 @@ def seed_documents(client: httpx.Client) -> None:
             continue
 
         try:
-            response = client.post(f"{BASE_URL}/documents", json=doc)
+            response = client.post(f"{BASE_URL}/documents", json=doc, headers=headers)
             response.raise_for_status()
         except httpx.HTTPError as exc:
             raise RuntimeError(

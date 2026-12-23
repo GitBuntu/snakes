@@ -1,12 +1,13 @@
+import os
 from unittest.mock import patch
 from fastapi.testclient import TestClient
 import pytest
 
-with patch("chromadb.HttpClient"):
+with patch.dict(os.environ, {"TENANT_A_API_KEY": "test-key-a", "TENANT_B_API_KEY": "test-key-b"}), patch("chromadb.HttpClient"):
     from app.main import app
 
 
-client = TestClient(app)
+client = TestClient(app, headers={"X-API-Key": "test-key-a"})
 
 @pytest.fixture(autouse=True)
 def mock_storage():
@@ -35,6 +36,7 @@ def test_add_document_accepts_valid_tenant_payload():
 def test_add_document_accepts_valid_tenant_b_payload():
     response = client.post(
         "/documents",
+        headers={"X-API-Key": "test-key-b"},
         json={
             "tenant_id": "tenant_b",
             "text": "Another synthetic support document",
@@ -174,6 +176,7 @@ def test_document_accepts_tenant_a():
 def test_document_accepts_tenant_b():
     response = client.post(
         "/documents",
+        headers={"X-API-Key": "test-key-b"},
         json={
             "tenant_id": "tenant_b",
             "text": "Synthetic support document for tenant B",

@@ -5,6 +5,8 @@ services:
       dockerfile: Dockerfile
     image: localhost/lab1-fastapi:0.1.0
     container_name: fastapi
+    env_file:
+      - .env
     ports:
       - "8000:8080"
     depends_on:
@@ -22,8 +24,6 @@ services:
   chromadb:
     image: docker.io/chromadb/chroma@sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6
     container_name: chromadb
-    ports:
-      - "8001:8000"
     volumes:
       - chroma_data:/data
 
