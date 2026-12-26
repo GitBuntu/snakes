@@ -119,7 +119,7 @@ edition:
 
 | Additional relevant category | Applicability and evidence | Remaining limitation |
 |---|---|---|
-| **LLM04:2026 Supply Chain** | The Ollama and ChromaDB container images are pinned by digest. | The FastAPI base image, some Python dependencies, and the Ollama chat model tag are not pinned to immutable versions. No supply-chain compromise was demonstrated. |
+| **LLM04:2026 Supply Chain** | The Ollama and ChromaDB container images are pinned by digest. ChromaDB 1.5.9's implicit `all-MiniLM-L6-v2` embedding model (ONNX, 384 dimensions) is recorded in the [CycloneDX AI/ML-BOM](./ai-ml-bom.cdx.json); [Chroma downloads the model archive on first use and verifies its SHA-256](https://github.com/chroma-core/chroma/blob/1.5.9/chromadb/utils/embedding_functions/onnx_mini_lm_l6_v2.py). | The FastAPI base image, some Python dependencies, and the Ollama chat model tag are not pinned to immutable versions. No supply-chain compromise was demonstrated. |
 | **LLM09:2026 Vector and Embedding Weaknesses** | Tenants share a collection; the API supplies tenant filters for reads and similarity searches and rejects cross-tenant requests. Final semantic queries returned only each tenant's fixture. | A missing or incorrect filter could expose data. The existing checks do not establish resistance to similarity-search side channels or all cross-tenant retrieval failures. |
 
 ### MITRE ATLAS technique mapping

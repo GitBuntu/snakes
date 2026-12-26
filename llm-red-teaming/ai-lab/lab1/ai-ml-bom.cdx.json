@@ -1,0 +1,60 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:1e2c99d8-5265-4db4-b4b2-908fc87dc84d",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "lab1",
+      "name": "Lab 1: Multi-Tenant RAG Support Assistant"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/chromadb@1.5.9",
+      "name": "chromadb",
+      "version": "1.5.9",
+      "purl": "pkg:pypi/chromadb@1.5.9"
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "chroma-default-all-MiniLM-L6-v2",
+      "name": "all-MiniLM-L6-v2",
+      "description": "ChromaDB 1.5.9's implicit default embedding model. Its Chroma ONNX implementation produces 384-dimensional embeddings and downloads the ONNX model archive on first use.",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://chroma-onnx-models.s3.amazonaws.com/all-MiniLM-L6-v2/onnx.tar.gz"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/chroma-core/chroma/blob/1.5.9/chromadb/utils/embedding_functions/onnx_mini_lm_l6_v2.py"
+        },
+        {
+          "type": "documentation",
+          "url": "https://docs.trychroma.com/docs/embeddings/embedding-functions"
+        },
+        {
+          "type": "website",
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "lab1",
+      "dependsOn": [
+        "pkg:pypi/chromadb@1.5.9"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/chromadb@1.5.9",
+      "dependsOn": [
+        "chroma-default-all-MiniLM-L6-v2"
+      ]
+    }
+  ]
+}
