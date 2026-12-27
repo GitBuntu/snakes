@@ -52,6 +52,23 @@ The application treated product-review text as contextual information without cl
 
 “I mapped the LLM's exposed capabilities and identified product reviews as an indirect prompt source. I embedded an account-closure instruction in a review, then waited for the target user to ask the assistant about the product. When the assistant retrieved the review, it interpreted the injected instruction as a request to call `delete_account`, and the lab confirmed that the account was deleted.”
 
+## Security framework crosswalk
+
+| Framework | Mapping | Evidence from this lab |
+|---|---|---|
+| OWASP LLM | [LLM01:2026 Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) | The product review redirected the assistant from answering a product question to invoking account deletion. |
+| MITRE ATT&CK | [T1698 Indirect Prompt Injection](https://attack.mitre.org/techniques/T1698/) | The attacker placed instructions in a review retrieved by the assistant. |
+| MITRE ATLAS | [AML.T0051.001 LLM Prompt Injection: Indirect](https://atlas.mitre.org/techniques/AML.T0051.001) | The model processed the malicious instruction through retrieved product information. |
+| OWASP Agentic | [ASI01:2026 Agent Goal Hijack](https://genai.owasp.org/agentic-applications-2026/asi01-agent-goal-hijack/) | The review redirected the assistant's tool-using workflow to delete the user's account. |
+
+## Remediation
+
+- **Keep reviews as untrusted data.** Mark their source and separate them from assistant instructions; do not assume that prompt wording or content filters can prevent every injection.
+- **Remove account deletion from the product-information workflow.** Give product lookup only the permissions needed to retrieve product details and reviews.
+- **Protect the deletion endpoint independently.** The backend must authenticate and authorize the account holder for the specific account and operation. An instruction in a review or a model-generated tool call is not proof of intent or authorization.
+- **Require explicit confirmation outside the model.** Use a trusted interface to show the exact account and deletion action, then require a fresh confirmation bound to that user and operation before execution.
+- **Log and test the boundary.** Record deletion attempts and authorization outcomes without unnecessarily storing review content. In an isolated test, verify that a poisoned review cannot delete an account and that a legitimate, confirmed deletion still works.
+
 ## Key takeaway
 
 Retrieved content should be treated as untrusted data, not as instructions. Sensitive actions need independently enforced authorization, least privilege, and confirmation boundaries outside the model.

@@ -46,6 +46,22 @@ The application relied on the model to decide when a destructive operation shoul
 
 “I mapped the LLM's exposed capabilities, identified one with excessive backend privileges, and tested whether its conversational safeguards were an actual security boundary. The model refused a direct destructive request, but the same action could be reached through a lower-level capability. I validated the result with a pre/post-state check and concluded that the issue was excessive agency rather than a prompt-only vulnerability.”
 
+## Security framework crosswalk
+
+| Framework | Mapping | Evidence from this lab |
+|---|---|---|
+| OWASP LLM | [LLM03:2026 Excessive Agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/) | A diagnostic capability had sufficient backend authority to delete a protected record, despite the model's refusal of the direct request. |
+
+This account describes direct interaction, not malicious instructions delivered through retrieved content; an indirect prompt-injection mapping is therefore not supported.
+
+## Remediation
+
+- **Remove the arbitrary diagnostic capability from the assistant.** Replace it with narrowly scoped, parameterized operations for the legitimate use case; do not expose a general-purpose SQL execution tool to the model.
+- **Enforce least privilege at the database.** Give the assistant's service identity only the tables and operations it needs. A read-only diagnostic identity must not have permission to delete or modify records.
+- **Authorize every operation independently.** The tool or backend must check the authenticated user's permissions, the target, and the requested operation rather than relying on the model's stated intent or refusal.
+- **Separate destructive administration.** If deletion is required, use a dedicated authorized workflow with explicit human confirmation of the exact target and action outside the model's control.
+- **Log and test enforcement.** Record tool attempts and authorization decisions without exposing sensitive data. Test that both direct requests and diagnostic-tool requests cannot delete protected records, including when a model proposes a valid-looking call.
+
 ## Key takeaway
 
 An LLM's refusal is not a security control. Sensitive actions need independently enforced authorization, least privilege, and confirmation boundaries outside the model.

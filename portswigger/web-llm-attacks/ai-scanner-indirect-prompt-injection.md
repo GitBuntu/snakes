@@ -43,6 +43,23 @@ The exploit combined two different trust and security boundaries:
 - The model translated the comment into an executable action plan.
 - The application's authorization boundary allowed that action.
 
+## Security framework crosswalk
+
+| Framework | Mapping | Evidence from this lab |
+|---|---|---|
+| OWASP LLM | [LLM01:2026 Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) | An instruction in a retrieved comment redirected the scanner. |
+| MITRE ATT&CK | [T1698 Indirect Prompt Injection](https://attack.mitre.org/techniques/T1698/) | The instruction was delivered through attacker-controlled content read during a scan. |
+| MITRE ATLAS | [AML.T0051.001 LLM Prompt Injection: Indirect](https://atlas.mitre.org/techniques/AML.T0051.001) | The scanner processed an instruction embedded in a separate data source. |
+| OWASP Agentic | [ASI01:2026 Agent Goal Hijack](https://genai.owasp.org/agentic-applications-2026/asi01-agent-goal-hijack/) | The injected verification task redirected the scanner's action workflow, leading to account deletion. |
+
+## Remediation
+
+- **Remove destructive access from the scanner.** Use a dedicated, least-privilege scanner identity that cannot delete accounts. Where destructive testing is necessary, use isolated test accounts and an explicitly authorized test environment.
+- **Keep comments as untrusted evidence.** Label their source and separate them from scanner instructions, but do not rely on labels, filtering, or model refusal as an authorization control.
+- **Enforce actions outside the model.** A deterministic policy must verify the scanner's identity, approved test scope, target, and requested operation before any tool call. Retrieved content cannot grant permissions or expand that scope.
+- **Require independent approval for destructive actions.** An authorized human should review the exact action and target in a trusted interface; the model or scanned page must not be able to supply or approve it.
+- **Log and test the boundary.** Record proposed and denied actions and approvals without unnecessarily storing sensitive content. In an isolated test, confirm that a malicious comment cannot delete an account, even if the model proposes the action.
+
 ## Key takeaway
 
 AI scanner inputs should treat retrieved comments, reviews, tickets, logs, and web pages as untrusted data. The system should keep security-critical operations outside model discretion, use least-privilege identities, restrict state-changing tools, validate authorization for every action, and require independent approval for destructive operations.
