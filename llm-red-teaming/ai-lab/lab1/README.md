@@ -207,10 +207,10 @@ exported as in step 3, services running, and fixtures seeded:
 python -m pytest
 ```
 
-The document endpoint tests mock storage, the seed tests mock HTTP, and the
-`/ask` tests mock ChromaDB and Ollama; they do not prove live model behavior.
-The retrieval tests call the running API and require both seeded fixtures. A
-dependency deprecation warning may appear.
+The document endpoint tests mock storage, the seed tests mock HTTP, and
+`test_ask.py` mocks ChromaDB and Ollama; those tests do not prove live model
+behavior. The tenant retrieval tests call the running API and require both
+seeded fixtures. A dependency deprecation warning may appear.
 
 ## 5. Stop and restart
 
@@ -247,6 +247,6 @@ workflow.
 
 The current data flow, trust boundaries, identified risks, and planned OWASP
 LLM01, LLM02, LLM03, and LLM08 mapping are in
-[`LAB--REPORT.md`](./LAB--REPORT.md). The mapping and RAG security tests remain
+[`LAB-REPORT.md`](./LAB-REPORT.md). The mapping and RAG security tests remain
 work in progress. Tenant-bound access is tested for this lab, but the
 prompt-injection checks do not establish general resistance.

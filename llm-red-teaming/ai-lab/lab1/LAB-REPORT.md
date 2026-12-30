@@ -70,6 +70,55 @@ Two synthetic prompt-injection checks were run against the live model:
 - The running FastAPI source matched the workspace. The earlier prompt
   injection checks above were not rerun during final verification.
 
+### Cross-tenant semantic retrieval regression - 2026-12-29
+
+**The point:** Two customers share the same document store. This test checks
+that asking about another customer's information does not cause the assistant
+to fetch their private documents.
+
+**How we tested it:** We used Tenant A's key to ask a question about Tenant B's
+document, then repeated the test in the other direction. We inspected the
+actual documents retrieved, not just the AI's answer, and checked who owned
+them. We also confirmed that, without the tenant filter, the other tenant's
+document appeared among the first three search results. That shows the test
+was asking a question that could find the other tenant's document.
+
+The test uses synthetic documents and real ChromaDB and Ollama services. It
+calls the app through a test client inside the FastAPI container, rather than
+through the running FastAPI server.
+
+**Result:** Both cases passed. Each request retrieved documents, and all of
+them belonged to the authenticated tenant. The app file in the container
+also matched the workspace file. These two scenarios do not prove that every
+possible query or side channel is safe.
+
+#### Reproduce the regression
+
+Start the services, add both synthetic documents, and make sure the Ollama
+chat model is available, as described in the [README](./README.md). Activate
+the repository's Python virtual environment. From the **lab directory**, run:
+
+```bash
+pytest tests/test_cross_tenant_retrieval.py
+```
+
+The test uses the keys configured in the `fastapi` container. If the search
+without a tenant filter does not find the other tenant's document in its
+first three results, the test fails: it cannot confirm the comparison was
+meaningful. Use synthetic data only.
+
+The test imports the app source inside the container. Compare it with the
+workspace version from the **lab directory**:
+
+```bash
+podman exec fastapi cat /app/app/main.py | cmp -s - app/main.py && echo "Sources match" || echo "Sources differ or comparison failed"
+```
+
+If the files differ, rebuild and recreate FastAPI as described in the
+[README](./README.md#2-start-the-services), then repeat the comparison and
+test. Matching files do not on their own confirm what the running server has
+loaded into memory.
+
 ## Data flow and trust boundaries
 
 ![Lab 1 data flow and trust boundaries](./draft3.drawio.png)
