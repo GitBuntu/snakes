@@ -40,9 +40,9 @@ The scanner also reported that it reached the internal service through a manipul
 
 The problem wasn't simply that the scanner could reach an internal service. It was that a review could steer the scanner into making a destructive request.
 
-## Security framework crosswalk
+## Security reference crosswalk
 
-| Framework | Mapping | Evidence from this lab |
+| Reference | Mapping | Evidence from this lab |
 |---|---|---|
 | OWASP LLM | [LLM01:2026 Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) | The review contained instructions that influenced the scanner. |
 | OWASP LLM | [LLM03:2026 Excessive Agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/) | Relevant to the scanner's ability to make consequential requests; whether its access exceeded the intended scope needs further evidence. |

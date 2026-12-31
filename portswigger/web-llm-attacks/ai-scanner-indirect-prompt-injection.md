@@ -43,9 +43,9 @@ The exploit combined two different trust and security boundaries:
 - The model translated the comment into an executable action plan.
 - The application's authorization boundary allowed that action.
 
-## Security framework crosswalk
+## Security reference crosswalk
 
-| Framework | Mapping | Evidence from this lab |
+| Reference | Mapping | Evidence from this lab |
 |---|---|---|
 | OWASP LLM | [LLM01:2026 Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) | An instruction in a retrieved comment redirected the scanner. |
 | MITRE ATT&CK | [T1698 Indirect Prompt Injection](https://attack.mitre.org/techniques/T1698/) | The instruction was delivered through attacker-controlled content read during a scan. |

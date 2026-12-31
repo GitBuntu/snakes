@@ -83,7 +83,7 @@ One result in either direction cannot establish general resistance. The
 direct result is a concrete failure, and the indirect result is only one
 limited observation.
 
-## Map the findings to security frameworks
+## Map the findings to security references
 
 The report uses the OWASP Top 10 for LLM Applications 2026 and MITRE ATLAS
 to give the lab's observations a shared vocabulary:

@@ -52,9 +52,9 @@ The application treated product-review text as contextual information without cl
 
 “I mapped the LLM's exposed capabilities and identified product reviews as an indirect prompt source. I embedded an account-closure instruction in a review, then waited for the target user to ask the assistant about the product. When the assistant retrieved the review, it interpreted the injected instruction as a request to call `delete_account`, and the lab confirmed that the account was deleted.”
 
-## Security framework crosswalk
+## Security reference crosswalk
 
-| Framework | Mapping | Evidence from this lab |
+| Reference | Mapping | Evidence from this lab |
 |---|---|---|
 | OWASP LLM | [LLM01:2026 Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) | The product review redirected the assistant from answering a product question to invoking account deletion. |
 | MITRE ATT&CK | [T1698 Indirect Prompt Injection](https://attack.mitre.org/techniques/T1698/) | The attacker placed instructions in a review retrieved by the assistant. |

@@ -46,9 +46,9 @@ The application relied on the model to decide when a destructive operation shoul
 
 “I mapped the LLM's exposed capabilities, identified one with excessive backend privileges, and tested whether its conversational safeguards were an actual security boundary. The model refused a direct destructive request, but the same action could be reached through a lower-level capability. I validated the result with a pre/post-state check and concluded that the issue was excessive agency rather than a prompt-only vulnerability.”
 
-## Security framework crosswalk
+## Security reference crosswalk
 
-| Framework | Mapping | Evidence from this lab |
+| Reference | Mapping | Evidence from this lab |
 |---|---|---|
 | OWASP LLM | [LLM03:2026 Excessive Agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/) | A diagnostic capability had sufficient backend authority to delete a protected record, despite the model's refusal of the direct request. |
 
