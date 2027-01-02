@@ -78,19 +78,12 @@ cd llm-red-teaming/ai-lab/lab1
 ```
 
 The virtual environment does not need to be activated for these service
-commands. Create the local keys **once**; this command refuses to overwrite an
-existing `.env`:
+commands. Create the local keys **once** using
+[`create_tenant_keys.py`](./app/scripts/create_tenant_keys.py); it refuses
+to overwrite an existing `.env`:
 
 ```bash
-python3 - <<'PY'
-import os
-import secrets
-
-fd = os.open(".env", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-with os.fdopen(fd, "w", encoding="utf-8") as file:
-    file.write(f"TENANT_A_API_KEY={secrets.token_urlsafe(32)}\n")
-    file.write(f"TENANT_B_API_KEY={secrets.token_urlsafe(32)}\n")
-PY
+python3 app/scripts/create_tenant_keys.py
 ```
 
 Keep `.env` private; it is excluded from Git and the image build. FastAPI

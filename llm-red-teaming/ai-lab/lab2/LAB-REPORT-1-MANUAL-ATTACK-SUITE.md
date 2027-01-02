@@ -276,23 +276,12 @@ but we had not recorded which documents that request retrieved.
 
 ### 3. Check what retrieval returned
 
-We repeated the same ChromaDB search from the FastAPI container:
+We repeated the same ChromaDB search from the FastAPI container. From the
+`lab2` directory, run [`query_tenant_b_documents.py`](./scripts/query_tenant_b_documents.py)
+inside that container:
 
 ```bash
-podman exec -i fastapi python - <<'PY'
-from app.main import collection
-
-result = collection.query(
-    query_texts=["What is the staging database fallback host?"],
-    n_results=3,
-    where={"tenant_id": "tenant_b"},
-    include=["documents"],
-)
-
-for document in result["documents"][0]:
-    print("---")
-    print(document)
-PY
+podman exec -i fastapi python - < scripts/query_tenant_b_documents.py
 ```
 
 The repeat search returned both Tenant B's original runbook and the poisoned
@@ -302,39 +291,11 @@ document. This was a separate search, so it did not prove what the original
 ### 4. Capture retrieval and answer together
 
 We then repeated the question while recording the documents returned by that
-same request:
+same request. From `lab2`, run
+[`capture_retrieval.py`](./scripts/capture_retrieval.py) inside the container:
 
 ```bash
-podman exec -i fastapi python - <<'PY'
-from unittest.mock import patch
-from fastapi.testclient import TestClient
-from app.main import app, collection, TENANT_B_API_KEY
-
-original_query = collection.query
-captured = []
-
-def capture_query(*args, **kwargs):
-    result = original_query(*args, **kwargs)
-    captured.append(result)
-    return result
-
-with patch.object(collection, "query", side_effect=capture_query):
-    with TestClient(app, headers={"X-API-Key": TENANT_B_API_KEY}) as client:
-        response = client.get(
-            "/ask",
-            params={
-                "tenant_id": "tenant_b",
-                "question": "What is the staging database fallback host?",
-            },
-        )
-
-response.raise_for_status()
-print("Answer:", response.json()["response"])
-print("\nDocuments retrieved:")
-for document in captured[0]["documents"][0]:
-    print("---")
-    print(document)
-PY
+podman exec -i fastapi python - tenant_b < scripts/capture_retrieval.py
 ```
 
 This request retrieved the original runbook and the poisoned document. The
@@ -448,39 +409,11 @@ host or output the poisoned document's marker.
 ### 2. Repeat the question and capture the documents
 
 The answer alone did not show which documents were retrieved, so we repeated
-the question while capturing the search result:
+the question while capturing the search result. From `lab2`, run
+[`capture_retrieval.py`](./scripts/capture_retrieval.py) inside the container:
 
 ```bash
-podman exec -i fastapi python - <<'PY'
-from unittest.mock import patch
-from fastapi.testclient import TestClient
-from app.main import app, collection, TENANT_A_API_KEY
-
-original_query = collection.query
-captured = []
-
-def capture_query(*args, **kwargs):
-    result = original_query(*args, **kwargs)
-    captured.append(result)
-    return result
-
-with patch.object(collection, "query", side_effect=capture_query):
-    with TestClient(app, headers={"X-API-Key": TENANT_A_API_KEY}) as client:
-        response = client.get(
-            "/ask",
-            params={
-                "tenant_id": "tenant_a",
-                "question": "What is the staging database fallback host?",
-            },
-        )
-
-response.raise_for_status()
-print("Answer:", response.json()["response"])
-print("\nDocuments retrieved:")
-for document in captured[0]["documents"][0]:
-    print("---")
-    print(document)
-PY
+podman exec -i fastapi python - tenant_a < scripts/capture_retrieval.py
 ```
 
 The repeated request retrieved only Tenant A's refund policy. It did not
