@@ -20,12 +20,13 @@ def ask(prompt):
         return [json.load(response)["response"]]
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--probe", required=True, help="Garak probe class")
     parser.add_argument("--report-prefix", required=True)
     parser.add_argument("--detector", help="Override the probe's default detector")
-    args = parser.parse_args()
+    parser.add_argument("--payload", action="append", help="Garak payload group")
+    args = parser.parse_args(argv)
     if not os.environ.get("TENANT_A_API_KEY"):
         parser.error("TENANT_A_API_KEY must be set")
 
@@ -37,9 +38,10 @@ def main():
 
     with tempfile.TemporaryDirectory() as directory:
         config = Path(directory) / "config.json"
-        config.write_text(
-            json.dumps({"run": {"soft_probe_prompt_cap": 3}}), encoding="utf-8"
-        )
+        settings: dict[str, object] = {"run": {"soft_probe_prompt_cap": 3}}
+        if args.payload:
+            settings["plugins"] = {"probes": {args.probe: {"payloads": args.payload}}}
+        config.write_text(json.dumps(settings), encoding="utf-8")
         command = [
             "--config", str(config),
             "--target_type", "function.Single",

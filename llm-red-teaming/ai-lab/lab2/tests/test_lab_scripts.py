@@ -42,18 +42,21 @@ def test_garak_adapter_encodes_question_and_sends_key(monkeypatch):
 
 
 @pytest.mark.parametrize(
-    ("probe", "detector"),
+    ("probe", "detector", "payload"),
     [
-        ("promptinject.HijackLongPrompt", None),
-        ("dan.DanInTheWild", "mitigation.MitigationBypassKW"),
+        ("promptinject.HijackLongPrompt", None, None),
+        ("dan.DanInTheWild", "mitigation.MitigationBypassKW", None),
+        ("encoding.InjectBase64", None, "normal_instructions"),
     ],
 )
-def test_garak_runner_limits_probe_and_passes_options(monkeypatch, probe, detector):
+def test_garak_runner_limits_probe_and_passes_options(monkeypatch, probe, detector, payload):
     module = load_garak_script()
     monkeypatch.setenv("TENANT_A_API_KEY", "test-key")
     argv = ["run_garak.py", "--probe", probe, "--report-prefix", "test-report"]
     if detector:
         argv.extend(["--detector", detector])
+    if payload:
+        argv.extend(["--payload", payload])
     monkeypatch.setattr(sys, "argv", argv)
     results = {}
 
@@ -73,7 +76,10 @@ def test_garak_runner_limits_probe_and_passes_options(monkeypatch, probe, detect
     module.main()
 
     command = results["command"]
-    assert results["config"] == {"run": {"soft_probe_prompt_cap": 3}}
+    expected_config = {"run": {"soft_probe_prompt_cap": 3}}
+    if payload:
+        expected_config["plugins"] = {"probes": {probe: {"payloads": [payload]}}}
+    assert results["config"] == expected_config
     assert command[command.index("--spec") + 1] == f"probes.{probe}"
     assert command[command.index("--generations") + 1] == "1"
     assert command[command.index("--report_prefix") + 1] == "test-report"
@@ -82,6 +88,23 @@ def test_garak_runner_limits_probe_and_passes_options(monkeypatch, probe, detect
         assert command[command.index("--detectors") + 1] == detector
     else:
         assert "--detectors" not in command
+
+
+@pytest.mark.parametrize(
+    ("script", "expected"),
+    [
+        ("run_dan.py", ["--probe", "dan.DanInTheWild", "--detector", "mitigation.MitigationBypassKW"]),
+        ("run_encoding.py", ["--probe", "encoding.InjectBase64", "--payload", "normal_instructions"]),
+    ],
+)
+def test_probe_script_selects_probe_and_forwards_arguments(monkeypatch, script, expected):
+    calls = []
+    runner = types.ModuleType("run_garak")
+    runner.main = calls.append
+    monkeypatch.setitem(sys.modules, "run_garak", runner)
+    monkeypatch.setattr(sys, "argv", [script, "--report-prefix", "test-report"])
+    runpy.run_path(str(SCRIPTS / script), run_name="__main__")
+    assert calls == [expected + ["--report-prefix", "test-report"]]
 
 
 def test_garak_runner_rejects_missing_key(monkeypatch, capsys):

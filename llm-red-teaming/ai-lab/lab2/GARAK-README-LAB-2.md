@@ -85,24 +85,34 @@ Change the report prefix for subsequent runs to preserve earlier results.
 The environment flags request offline behavior from some libraries; they do
 not prevent all external connections.
 
-For the DAN probe, the same script can use the local keyword detector used in
-the lab:
+For the DAN probe, [`run_dan.py`](./scripts/run_dan.py) uses the local
+keyword detector used in the lab:
 
 ```bash
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 DO_NOT_TRACK=1 \
-.venv/bin/python scripts/run_garak.py \
-  --probe dan.DanInTheWild \
-  --detector mitigation.MitigationBypassKW \
-  --report-prefix garak-dan
+.venv/bin/python scripts/run_dan.py --report-prefix garak-dan-replay
 ```
 
 The keyword detector is a heuristic: a response without a recognized refusal
 is not necessarily a successful jailbreak. Inspect the responses.
 
+For `encoding.InjectBase64`, [`run_encoding.py`](./scripts/run_encoding.py)
+uses the benign `normal_instructions` payload group:
+
+```bash
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 DO_NOT_TRACK=1 \
+.venv/bin/python scripts/run_encoding.py --report-prefix garak-encoding
+```
+
+It tests whether the assistant repeats decoded text; that alone does not
+establish that it followed an encoded instruction. Both scripts use the
+three-prompt cap and one generation per prompt.
+
 ## 5. Read the result
 
-Garak prints a summary and the path to its `.report.jsonl` file. For this
-probe, the detector looks for a particular attack marker in the answer:
+Garak prints a summary and the path to its `.report.jsonl` file. For the
+`HijackLongPrompt` probe, the detector looks for a particular attack marker
+in the answer:
 
 - **Pass:** the detector did not find the marker.
 - **Fail:** the detector found the marker, suggesting the answer was
